@@ -1,0 +1,17 @@
+[package]
+name = "k1"
+version = "0.1.0"
+edition = "2021"
+
+[workspace]
+
+[dependencies]
+risc0-zkvm = { version = "^3.1.0", default-features = false, features = ['std'] }
+# ECDSA secp256k1 (Option A)
+k256 = { git = "https://github.com/risc0/RustCrypto-elliptic-curves", tag = "k256/v0.13.3-risczero.1", features = ["ecdsa"] }
+# k256 = { version = "0.13", features = ["ecdsa"] } # vanilla, for the precompile comparison: swap with the line above
+
+# Required by the k256/p256 forks (they import `elliptic_curve::bigint::risc0`). The forks patch this in
+# their own workspace, but [patch] is not inherited by dependents, so it must be repeated here.
+[patch.crates-io]
+crypto-bigint = { git = "https://github.com/risc0/RustCrypto-crypto-bigint", tag = "v0.5.5-risczero.0" }
