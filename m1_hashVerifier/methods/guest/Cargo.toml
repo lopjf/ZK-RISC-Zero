@@ -1,0 +1,12 @@
+[package]
+name = "factors"
+version = "0.1.0"
+edition = "2021"
+
+[workspace]
+
+[dependencies]
+risc0-zkvm = { version = "^3.1.0", default-features = false, features = ['std'] }
+# Precompile experiment: keep exactly one of these two lines.
+# sha2 = "0.10" # vanilla: hashing runs as plain RISC-V instructions
+sha2 = { git = "https://github.com/risc0/RustCrypto-hashes", tag = "sha2-v0.10.8-risczero.0" } # accelerated
